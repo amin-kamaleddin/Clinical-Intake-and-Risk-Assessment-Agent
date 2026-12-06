@@ -1,5 +1,7 @@
 # Clinical Intake and Risk Assessment
 
+**Research prototype.** The benchmark uses simulated patients; it does not establish clinical validity or patient benefit. Use fictional information for demonstrations and retain qualified human oversight in research. Do not collect identifiable patient information or expose this service publicly without a separate institutional privacy, security, and clinical-safety review. The service has no authentication of its own; see [deployment limitations](cira/README.md#before-anything-is-exposed).
+
 Two things live here:
 
 - **`cira/`** — CIRA (Clinical Intake and Risk Assessment), a LangGraph
@@ -37,10 +39,10 @@ identifying clinical information.
 pip install -r cira/requirements.txt
 python cira/main.py
 
-# the benchmark
+# the benchmark (from the repository root; makes paid model calls)
 pip install -r evaluation/requirements.txt
-cd evaluation && python run_all.py                  # single run
-cd evaluation && python run_all.py --repetitions 20 # repeated -> confidence intervals
+(cd evaluation && python run_all.py)                  # single run
+(cd evaluation && python run_all.py --repetitions 20) # repeated -> confidence intervals
 ```
 
 `.env` belongs inside `cira/`, beside `main.py`; copy `cira/.env.example` to
@@ -168,9 +170,9 @@ its opening line, which by itself defeated the blinding.
 All offline. No API keys, no network.
 
 ```bash
-cd cira        && python -m tests.test_safety_gate    # 46 checks
-cd evaluation  && python -m tests.test_scoring        # 73 checks
-cd evaluation  && python -m tests.test_personas       # 55 checks
+(cd cira && python -m tests.test_safety_gate)       # 46 checks
+(cd evaluation && python -m tests.test_scoring)    # 73 checks
+(cd evaluation && python -m tests.test_personas)   # 55 checks
 ```
 
 Re-print the intervals from saved reports without re-running anything:
